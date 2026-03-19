@@ -1,0 +1,473 @@
+/* ============================================================
+   ChatBucket — India's first AI Multilingual Platform
+   Premium WhatsApp-style UI — dark theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────── */
+:root {
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Outfit', var(--font);
+
+  --cb-bg:           #0d1117;
+  --cb-left-bg:      #111318;
+  --cb-surface:      #161b22;
+  --cb-surface-2:    #1c2128;
+  --cb-chat-bg:      #0d1117;
+
+  --cb-text-primary: #f0f6fc;
+  --cb-text-muted:   #7d8590;
+  --cb-text-dim:     #484f58;
+
+  --cb-accent:       #00b894;
+  --cb-accent-2:     #0984e3;
+  --cb-accent-grad:  linear-gradient(135deg, #00b894 0%, #0984e3 100%);
+
+  --cb-border:       rgba(255,255,255,0.05);
+  --cb-border-2:     rgba(255,255,255,0.1);
+
+  --cb-msg-me:       linear-gradient(135deg, #00b894 0%, #0984e3 100%);
+  --cb-msg-other:    rgba(255,255,255,0.07);
+
+  --cb-radius-sm:    8px;
+  --cb-radius-md:    14px;
+  --cb-radius-lg:    20px;
+  --cb-radius-xl:    28px;
+
+  /* Layout */
+  --left-panel-width:  360px;
+  --right-nav-width:   56px;
+}
+
+/* ─── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  font-family: var(--font);
+  background: var(--cb-bg);
+  color: var(--cb-text-primary);
+  line-height: 1.6;
+  height: 100dvh;
+  overflow: hidden;
+}
+#root { height: 100dvh; }
+
+/* ─── App shell ─────────────────────────────────────────── */
+.cb-app {
+  display: flex;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--cb-bg);
+}
+
+/* ─── Left panel ─────────────────────────────────────────── */
+.cb-left-panel {
+  width: var(--left-panel-width);
+  min-width: var(--left-panel-width);
+  max-width: var(--left-panel-width);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cb-left-bg);
+  border-right: 1px solid var(--cb-border);
+  overflow: hidden;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+/* ─── Center ─────────────────────────────────────────────── */
+.cb-center {
+  flex: 1;
+  min-width: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-right: var(--right-nav-width);
+}
+
+/* ─── Chat panel ─────────────────────────────────────────── */
+.cb-chat-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cb-chat-bg);
+}
+
+.cb-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 30% 40%, rgba(0,184,148,0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 70%, rgba(9,132,227,0.04) 0%, transparent 60%),
+              var(--cb-chat-bg);
+}
+
+/* ─── Scrollbars ─────────────────────────────────────────── */
+.cb-scrollbar::-webkit-scrollbar { width: 4px; }
+.cb-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.cb-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+.cb-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.18); }
+
+.cb-no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.cb-no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ─── Animations ─────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.9); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(30px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes bounceIn {
+  from { opacity: 0; transform: scale(0.4); }
+  60% { transform: scale(1.15); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes typingDot {
+  0%, 80%, 100% { transform: scale(1); opacity: 0.4; }
+  40% { transform: scale(1.4); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(0,184,148,0.3); }
+  50% { box-shadow: 0 0 20px rgba(0,184,148,0.6), 0 0 40px rgba(0,184,148,0.2); }
+}
+
+/* ─── Background gradient mesh ──────────────────────────── */
+.cb-app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 800px 600px at 10% 90%, rgba(0,184,148,0.03) 0%, transparent 70%),
+    radial-gradient(ellipse 600px 400px at 90% 10%, rgba(9,132,227,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure children above the gradient */
+.cb-left-panel, .cb-center, .cb-app > * { position: relative; z-index: 1; }
+
+/* ─── Utility ────────────────────────────────────────────── */
+button { font-family: var(--font); }
+
+input, textarea, select {
+  font-family: var(--font);
+}
+
+/* ─── WhatsApp-style chat background ────────────────────── */
+.cb-chat-messages-bg {
+  background-color: var(--cb-chat-bg);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,0.015)'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+/* ─── Status ring ─────────────────────────────────────────── */
+.cb-status-ring {
+  border: 2.5px solid var(--cb-accent);
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* ─── AI Translation badge ───────────────────────────────── */
+.cb-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(0,184,148,0.1);
+  border: 1px solid rgba(0,184,148,0.25);
+  color: var(--cb-accent);
+  letter-spacing: 0.3px;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --left-panel-width: 100vw;
+    --right-nav-width: 0px;
+  }
+
+  .cb-left-panel {
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    z-index: 200;
+    transform: translateX(0);
+  }
+
+  .cb-center {
+    margin-right: 0;
+  }
+}
+
+/* ─── Glass morphism ─────────────────────────────────────── */
+.cb-glass {
+  background: rgba(22, 27, 34, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ─── Gradient text ──────────────────────────────────────── */
+.cb-gradient-text {
+  background: var(--cb-accent-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Pill tag ───────────────────────────────────────────── */
+.cb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(0,184,148,0.1);
+  border: 1px solid rgba(0,184,148,0.2);
+  color: var(--cb-accent);
+}
+
+/* ─── Header action button ───────────────────────────────── */
+.cb-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.05);
+  color: var(--cb-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+
+.cb-icon-btn:hover {
+  background: rgba(0,184,148,0.12);
+  color: var(--cb-accent);
+  transform: scale(1.05);
+}
+
+/* ─── Floating action label ──────────────────────────────── */
+.cb-fab-label {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--cb-surface);
+  color: var(--cb-text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cb-border-2);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.cb-icon-btn:hover .cb-fab-label { opacity: 1; }
+
+/* ─── Message highlights ─────────────────────────────────── */
+.cb-msg-highlight {
+  background: rgba(255,223,0,0.15);
+  border-radius: 4px;
+  padding: 0 2px;
+  color: #ffd700;
+}
+
+/* ChatBucket logo pulse */
+.cb-logo-pulse {
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* ─── Contact avatar gradient backgrounds ────────────────── */
+.avatar-gradient-1 { background: linear-gradient(135deg, #fd7043, #e91e63); }
+.avatar-gradient-2 { background: linear-gradient(135deg, #00b894, #0984e3); }
+.avatar-gradient-3 { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.avatar-gradient-4 { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+.avatar-gradient-5 { background: linear-gradient(135deg, #00cec9, #74b9ff); }
+
+/* ─── Reel card hover ────────────────────────────────────── */
+.cb-reel-card {
+  transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+}
+.cb-reel-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+
+/* ─── Live badge blink ───────────────────────────────────── */
+@keyframes liveBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.cb-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e74c3c;
+  animation: liveBlink 1.2s ease-in-out infinite;
+}
+
+/* ─── Input focus glow ───────────────────────────────────── */
+.cb-input-focus:focus {
+  outline: none;
+  border-color: rgba(0,184,148,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(0,184,148,0.12);
+}
+
+/* ─── Send button ripple ─────────────────────────────────── */
+@keyframes sendRipple {
+  from { transform: scale(0.9); opacity: 0.7; }
+  to { transform: scale(1); opacity: 1; }
+}
+.cb-send-btn:active {
+  animation: sendRipple 0.15s ease;
+}
+
+/* ─── Sidebar tab active line ────────────────────────────── */
+.cb-tab-active {
+  border-bottom: 2px solid var(--cb-accent);
+  color: var(--cb-accent) !important;
+}
+
+/* Accent gradient button */
+.cb-btn-primary {
+  background: var(--cb-accent-grad);
+  color: #fff;
+  border: none;
+  border-radius: var(--cb-radius-md);
+  padding: 10px 20px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(0,184,148,0.3);
+}
+.cb-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,184,148,0.45);
+}
+.cb-btn-primary:active { transform: translateY(0); }
+
+/* Ghost button */
+.cb-btn-ghost {
+  background: transparent;
+  color: var(--cb-text-muted);
+  border: 1px solid var(--cb-border-2);
+  border-radius: var(--cb-radius-md);
+  padding: 10px 20px;
+  font-family: var(--font);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cb-btn-ghost:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--cb-text-primary);
+  border-color: rgba(255,255,255,0.15);
+}
+
+/* ─── Feature #21: Message slide-in animation ────────────── */
+@keyframes msgSlideIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ─── Feature #1: Voice waveform bar animation ───────────── */
+@keyframes waveBar {
+  from { height: 4px; }
+  to { height: var(--wave-h, 20px); }
+}
+
+/* ─── Feature #25: Contact info slide-in from right ──────── */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ─── Feature #22: Theme-specific overrides ──────────────── */
+[data-theme="light"] {
+  --cb-bg: #f0f2f5;
+  --cb-left-bg: #ffffff;
+  --cb-surface: #ffffff;
+  --cb-surface-2: #f5f6f8;
+  --cb-chat-bg: #efeae2;
+  --cb-text-primary: #111b21;
+  --cb-text-muted: #667781;
+  --cb-text-dim: #8696a0;
+  --cb-border: rgba(0,0,0,0.08);
+  --cb-border-2: rgba(0,0,0,0.12);
+  --cb-msg-other: rgba(255,255,255,0.95);
+}
+
+[data-theme="amoled"] {
+  --cb-bg: #000000;
+  --cb-left-bg: #050505;
+  --cb-surface: #0a0a0a;
+  --cb-surface-2: #111111;
+  --cb-chat-bg: #000000;
+}
+
+[data-theme="midnight"] {
+  --cb-bg: #0a0a1e;
+  --cb-left-bg: #0c0c22;
+  --cb-surface: #12122a;
+  --cb-surface-2: #181835;
+  --cb-chat-bg: #0a0a1e;
+}
+
+/* ─── Feature #16: Connection status indicator ───────────── */
+.cb-connection-bar {
+  position: fixed;
+  top: 0;
+  left: var(--left-panel-width);
+  right: var(--right-nav-width);
+  z-index: 1000;
+  text-align: center;
+  padding: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.cb-connection-bar.connected { background: rgba(0,184,148,0.15); color: #00b894; }
+.cb-connection-bar.disconnected { background: rgba(231,76,60,0.15); color: #e74c3c; }
